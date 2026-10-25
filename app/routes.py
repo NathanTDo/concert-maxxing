@@ -1,4 +1,7 @@
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, redirect, session
+import secrets
+from app import spotify
+
 
 bp = Blueprint("main", __name__)
 
@@ -10,8 +13,9 @@ def health():
 
 @bp.get("/login")
 def login():
-    # TODO (Phase 1): redirect to spotify.get_auth_url()
-    raise NotImplementedError
+    state = secrets.token_urlsafe(16)
+    session["oauth_state"] = state
+    return redirect(spotify.get_auth_url(state))
 
 
 @bp.get("/callback")
