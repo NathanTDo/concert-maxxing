@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, redirect, session
+from flask import Blueprint, jsonify, redirect, session, request
 import secrets
 from app import spotify
 
@@ -20,8 +20,17 @@ def login():
 
 @bp.get("/callback")
 def callback():
-    # TODO (Phase 1): read the `code` query param and pass it to spotify.exchange_code()
-    raise NotImplementedError
-
+    saved_state = session.pop("oauth_state", None)
+    error = request.args.get("error")
+    if error:
+        return "Error, user cancelled", 400
+    state = request.args.get("state")
+    if state != saved_state or not saved_state:
+        return "Error, invalid state", 400
+    code = request.args.get("code")
+    if not code:
+        return "Error, no code", 400
+    tokens = spotify.exchange_code(code)
+    return jsonify(tokens)
 
 # TODO (Phase 8): GET /api/events with optional ?artist= filter

@@ -7,6 +7,7 @@ Docs:
 
 from urllib.parse import urlencode
 from flask import current_app
+import requests
 
 
 AUTH_URL = "https://accounts.spotify.com/authorize"
@@ -24,7 +25,19 @@ def get_auth_url(state):
 
 
 def exchange_code(code):
-    raise NotImplementedError
+    data = {
+        "grant_type": "authorization_code",
+        "code": code,
+        "redirect_uri" : current_app.config["SPOTIFY_REDIRECT_URI"]
+    }
+    response = requests.post(
+        "https://accounts.spotify.com/api/token",
+        data=data,
+        auth=(current_app.config["SPOTIFY_CLIENT_ID"], current_app.config["SPOTIFY_CLIENT_SECRET"])
+    )
+
+    response.raise_for_status()
+    return response.json()
 
 
 def refresh_access_token():
@@ -33,4 +46,6 @@ def refresh_access_token():
 
 def get_top_artists():
     """Return a list of {"id": ..., "name": ...} dicts."""
-    raise NotImplementedError
+    data = {
+        
+    }
