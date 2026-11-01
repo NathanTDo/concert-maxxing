@@ -31,6 +31,6 @@ def callback():
     if not code:
         return "Error, no code", 400
     tokens = spotify.exchange_code(code)
-    return jsonify(tokens)
+    return jsonify(spotify.get_top_artists(tokens["access_token"]))
 
 # TODO (Phase 8): GET /api/events with optional ?artist= filter

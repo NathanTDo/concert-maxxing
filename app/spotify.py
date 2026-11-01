@@ -44,8 +44,17 @@ def refresh_access_token():
     raise NotImplementedError
 
 
-def get_top_artists():
+def get_top_artists(access_token):
     """Return a list of {"id": ..., "name": ...} dicts."""
-    data = {
-        
-    }
+    response = requests.get(
+        "https://api.spotify.com/v1/me/top/artists",
+        headers = {"Authorization": f"Bearer {access_token}"},
+        params = {
+            "time_range": "medium_term",
+            "limit": 20,
+            "offset": 0
+        }
+    )
+    response.raise_for_status()
+    data = response.json()
+    return [{"id": artist["id"], "name": artist["name"]} for artist in data["items"]]
