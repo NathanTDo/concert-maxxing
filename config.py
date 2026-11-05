@@ -27,6 +27,9 @@ class Config:
     DISCORD_USER_ID = os.environ.get("DISCORD_USER_ID")
 
     MY_CITY = os.environ.get("MY_CITY", "San Francisco")
+    MY_STATE = os.environ.get("MY_STATE", "CALIFORNIA")
+    MY_STATE_CODE = os.environ.get("MY_STATE_CODE", "CA")
+
 
 
 class TestConfig(Config):
